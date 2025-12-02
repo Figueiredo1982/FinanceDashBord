@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.financedashboard.controller.LoginController"
+            prefHeight="600.0" prefWidth="400.0"
+            styleClass="root">
+    
+    <!-- Container Central -->
+    <VBox alignment="CENTER" spacing="25.0" 
+          AnchorPane.topAnchor="0.0" 
+          AnchorPane.bottomAnchor="0.0" 
+          AnchorPane.leftAnchor="0.0" 
+          AnchorPane.rightAnchor="0.0"
+          styleClass="login-container">
+        
+        <padding>
+            <Insets top="40" right="40" bottom="40" left="40"/>
+        </padding>
+        
+        <!-- Logo/Título -->
+        <VBox alignment="CENTER" spacing="10">
+            <Label text="💰" styleClass="logo-icon">
+                <font>
+                    <Font size="48.0"/>
+                </font>
+            </Label>
+            
+            <Label text="FinanceDashboardPro" styleClass="app-title">
+                <font>
+                    <Font name="System Bold" size="28.0"/>
+                </font>
+            </Label>
+            
+            <Label text="Sistema de Gestão Financeira" styleClass="app-subtitle">
+                <font>
+                    <Font size="12.0"/>
+                </font>
+            </Label>
+        </VBox>
+        
+        <!-- Formulário de Login -->
+        <VBox spacing="15.0" styleClass="form-container">
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+            
+            <!-- Campo Email -->
+            <VBox spacing="5">
+                <Label text="E-mail:" styleClass="field-label">
+                    <font>
+                        <Font size="13.0"/>
+                    </font>
+                </Label>
+                <TextField fx:id="emailField" 
+                          promptText="Digite seu e-mail"
+                          styleClass="input-field">
+                    <font>
+                        <Font size="13.0"/>
+                    </font>
+                </TextField>
+            </VBox>
+            
+            <!-- Campo Senha -->
+            <VBox spacing="5">
+                <Label text="Senha:" styleClass="field-label">
+                    <font>
+                        <Font size="13.0"/>
+                    </font>
+                </Label>
+                <PasswordField fx:id="passwordField" 
+                              promptText="Digite sua senha"
+                              styleClass="input-field">
+                    <font>
+                        <Font size="13.0"/>
+                    </font>
+                </PasswordField>
+            </VBox>
+            
+            <!-- Mensagem de Erro -->
+            <Label fx:id="errorLabel" 
+                   text="" 
+                   styleClass="error-message"
+                   wrapText="true"
+                   visible="false">
+                <font>
+                    <Font size="12.0"/>
+                </font>
+            </Label>
+            
+            <!-- Botão Login -->
+            <Button fx:id="loginButton" 
+                    text="Entrar" 
+                    maxWidth="Infinity"
+                    styleClass="btn-primary"
+                    onAction="#handleLogin">
+                <font>
+                    <Font name="System Bold" size="14.0"/>
+                </font>
+            </Button>
+            
+            <!-- Link "Esqueci a senha" -->
+            <Hyperlink text="Esqueci minha senha" 
+                      styleClass="link"
+                      alignment="CENTER">
+                <font>
+                    <Font size="11.0"/>
+                </font>
+            </Hyperlink>
+        </VBox>
+        
+        <!-- Rodapé -->
+        <VBox alignment="CENTER" spacing="5">
+            <Label text="Versão 1.0.0" styleClass="footer-text">
+                <font>
+                    <Font size="10.0"/>
+                </font>
+            </Label>
+            <Label text="© 2024 FinanceDashboardPro" styleClass="footer-text">
+                <font>
+                    <Font size="10.0"/>
+                </font>
+            </Label>
+        </VBox>
+        
+    </VBox>
+    
+</AnchorPane>

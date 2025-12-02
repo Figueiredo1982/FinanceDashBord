@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.financedashboard.controller.DespesaController"
+            prefHeight="700.0" prefWidth="1200.0"
+            styleClass="main-root">
+    
+    <!-- HEADER -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-bar">
+            <padding>
+                <Insets top="20" right="30" bottom="20" left="30"/>
+            </padding>
+            
+            <Button text="← Voltar" onAction="#handleVoltar" styleClass="btn-back">
+                <font>
+                    <Font size="13"/>
+                </font>
+            </Button>
+            
+            <Label text="💸 Gerenciar Despesas" styleClass="page-title">
+                <font>
+                    <Font name="System Bold" size="24"/>
+                </font>
+            </Label>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Label fx:id="totalLabel" text="Total: R$ 0,00" styleClass="total-label">
+                <font>
+                    <Font name="System Bold" size="16"/>
+                </font>
+            </Label>
+        </HBox>
+    </top>
+    
+    <!-- CONTEÚDO PRINCIPAL -->
+    <center>
+        <SplitPane dividerPositions="0.35" styleClass="split-pane">
+            
+            <!-- PAINEL ESQUERDO - FORMULÁRIO -->
+            <VBox spacing="20" styleClass="form-panel">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <!-- Título do Formulário -->
+                <VBox spacing="5">
+                    <Label fx:id="formTitleLabel" text="Nova Despesa" styleClass="form-title">
+                        <font>
+                            <Font name="System Bold" size="18"/>
+                        </font>
+                    </Label>
+                    <Separator/>
+                </VBox>
+                
+                <!-- Campo: Descrição -->
+                <VBox spacing="8">
+                    <Label text="Descrição *" styleClass="field-label">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </Label>
+                    <TextField fx:id="descricaoField" 
+                              promptText="Ex: Supermercado, Aluguel, etc"
+                              styleClass="input-field">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </TextField>
+                </VBox>
+                
+                <!-- Campo: Categoria -->
+                <VBox spacing="8">
+                    <Label text="Categoria *" styleClass="field-label">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </Label>
+                    <ComboBox fx:id="categoriaComboBox" 
+                             promptText="Selecione uma categoria"
+                             maxWidth="Infinity"
+                             styleClass="combo-box">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </ComboBox>
+                </VBox>
+                
+                <!-- Campo: Valor -->
+                <VBox spacing="8">
+                    <Label text="Valor (R$) *" styleClass="field-label">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </Label>
+                    <TextField fx:id="valorField" 
+                              promptText="0,00"
+                              styleClass="input-field">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </TextField>
+                </VBox>
+                
+                <!-- Campo: Data -->
+                <VBox spacing="8">
+                    <Label text="Data *" styleClass="field-label">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </Label>
+                    <DatePicker fx:id="dataPicker" 
+                               promptText="Selecione a data"
+                               maxWidth="Infinity"
+                               styleClass="date-picker">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </DatePicker>
+                </VBox>
+                
+                <!-- Mensagem de Erro/Sucesso -->
+                <Label fx:id="messageLabel" 
+                       text="" 
+                       wrapText="true"
+                       visible="false"
+                       styleClass="message-label">
+                    <font>
+                        <Font size="12"/>
+                    </font>
+                </Label>
+                
+                <!-- Botões de Ação -->
+                <HBox spacing="10" alignment="CENTER">
+                    <Button fx:id="salvarButton" 
+                            text="💾 Salvar" 
+                            onAction="#handleSalvar"
+                            styleClass="btn-primary"
+                            maxWidth="Infinity"
+                            HBox.hgrow="ALWAYS">
+                        <font>
+                            <Font name="System Bold" size="13"/>
+                        </font>
+                    </Button>
+                    
+                    <Button fx:id="cancelarButton" 
+                            text="✖ Cancelar" 
+                            onAction="#handleCancelar"
+                            styleClass="btn-secondary"
+                            maxWidth="Infinity"
+                            HBox.hgrow="ALWAYS"
+                            visible="false"
+                            managed="false">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </Button>
+                </HBox>
+                
+                <Region VBox.vgrow="ALWAYS"/>
+                
+                <!-- Informações -->
+                <VBox spacing="5" styleClass="info-box">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <Label text="ℹ️ Dicas:" styleClass="info-title">
+                        <font>
+                            <Font name="System Bold" size="12"/>
+                        </font>
+                    </Label>
+                    <Label text="• Campos com * são obrigatórios" styleClass="info-text">
+                        <font>
+                            <Font size="11"/>
+                        </font>
+                    </Label>
+                    <Label text="• Use vírgula para decimais (ex: 10,50)" styleClass="info-text">
+                        <font>
+                            <Font size="11"/>
+                        </font>
+                    </Label>
+                    <Label text="• Descrição: mín 3, máx 200 caracteres" styleClass="info-text">
+                        <font>
+                            <Font size="11"/>
+                        </font>
+                    </Label>
+                </VBox>
+                
+            </VBox>
+            
+            <!-- PAINEL DIREITO - TABELA E FILTROS -->
+            <VBox spacing="15" styleClass="table-panel">
+                <padding>
+                    <Insets top="20" right="20" bottom="20" left="20"/>
+                </padding>
+                
+                <!-- Barra de Filtros -->
+                <HBox spacing="15" alignment="CENTER_LEFT" styleClass="filter-bar">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    
+                    <Label text="🔍 Filtros:" styleClass="filter-label">
+                        <font>
+                            <Font name="System Bold" size="13"/>
+                        </font>
+                    </Label>
+                    
+                    <ComboBox fx:id="filtroMesComboBox" 
+                             promptText="Todos os meses"
+                             prefWidth="150"
+                             onAction="#handleFiltrar">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </ComboBox>
+                    
+                    <ComboBox fx:id="filtroCategoriaComboBox" 
+                             promptText="Todas as categorias"
+                             prefWidth="150"
+                             onAction="#handleFiltrar">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </ComboBox>
+                    
+                    <Button text="🔄 Limpar" 
+                           onAction="#handleLimparFiltros"
+                           styleClass="btn-filter">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Button>
+                    
+                    <Region HBox.hgrow="ALWAYS"/>
+                    
+                    <Label fx:id="countLabel" text="0 despesas" styleClass="count-label">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Label>
+                </HBox>
+                
+                <!-- Tabela de Despesas -->
+                <TableView fx:id="despesasTable" 
+                          styleClass="table-view"
+                          VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="dataColumn" text="Data" prefWidth="100">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="dataFormatada"/>
+                            </cellValueFactory>
+                        </TableColumn>
+                        
+                        <TableColumn fx:id="categoriaColumn" text="Categoria" prefWidth="120">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="categoriaNome"/>
+                            </cellValueFactory>
+                        </TableColumn>
+                        
+                        <TableColumn fx:id="descricaoColumn" text="Descrição" prefWidth="250">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="descricao"/>
+                            </cellValueFactory>
+                        </TableColumn>
+                        
+                        <TableColumn fx:id="valorColumn" text="Valor" prefWidth="120">
+                            <cellValueFactory>
+                                <PropertyValueFactory property="valorFormatado"/>
+                            </cellValueFactory>
+                        </TableColumn>
+                        
+                        <TableColumn fx:id="acoesColumn" text="Ações" prefWidth="150">
+                        </TableColumn>
+                    </columns>
+                    
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="10">
+                            <Label text="📭" style="-fx-font-size: 48px;"/>
+                            <Label text="Nenhuma despesa cadastrada" style="-fx-font-size: 14px; -fx-text-fill: #7F8C8D;"/>
+                            <Label text="Comece adicionando uma nova despesa!" style="-fx-font-size: 12px; -fx-text-fill: #95A5A6;"/>
+                        </VBox>
+                    </placeholder>
+                </TableView>
+                
+                <!-- Resumo Inferior -->
+                <HBox spacing="30" alignment="CENTER" styleClass="summary-bar">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+                    
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="Total Geral" styleClass="summary-label">
+                            <font>
+                                <Font size="11"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="totalGeralLabel" text="R$ 0,00" styleClass="summary-value">
+                            <font>
+                                <Font name="System Bold" size="16"/>
+                            </font>
+                        </Label>
+                    </VBox>
+                    
+                    <Separator orientation="VERTICAL"/>
+                    
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="Mês Atual" styleClass="summary-label">
+                            <font>
+                                <Font size="11"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="totalMesLabel" text="R$ 0,00" styleClass="summary-value">
+                            <font>
+                                <Font name="System Bold" size="16"/>
+                            </font>
+                        </Label>
+                    </VBox>
+                    
+                    <Separator orientation="VERTICAL"/>
+                    
+                    <VBox alignment="CENTER" spacing="5">
+                        <Label text="Quantidade" styleClass="summary-label">
+                            <font>
+                                <Font size="11"/>
+                            </font>
+                        </Label>
+                        <Label fx:id="quantidadeLabel" text="0" styleClass="summary-value">
+                            <font>
+                                <Font name="System Bold" size="16"/>
+                            </font>
+                        </Label>
+                    </VBox>
+                </HBox>
+                
+            </VBox>
+            
+        </SplitPane>
+    </center>
+    
+</BorderPane>

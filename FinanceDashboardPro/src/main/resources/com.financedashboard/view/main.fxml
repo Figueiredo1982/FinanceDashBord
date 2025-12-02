@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" 
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.financedashboard.controller.MainController"
+            prefHeight="700.0" prefWidth="1200.0"
+            styleClass="main-root">
+    
+    <!-- BARRA SUPERIOR -->
+    <top>
+        <VBox styleClass="top-bar">
+            <!-- Menu Bar -->
+            <MenuBar styleClass="menu-bar">
+                <Menu text="Arquivo">
+                    <MenuItem text="Configurações" onAction="#handleConfiguracoes"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Sair" onAction="#handleSair"/>
+                </Menu>
+                
+                <Menu text="Cadastros">
+                    <MenuItem text="Nova Despesa" onAction="#handleNovaDespesa"/>
+                    <MenuItem text="Nova Receita" onAction="#handleNovaReceita"/>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Categorias" onAction="#handleCategorias"/>
+                </Menu>
+                
+                <Menu text="Relatórios">
+                    <MenuItem text="Visualizar Relatórios" onAction="#handleRelatorios"/>
+                    <MenuItem text="Exportar Dados" onAction="#handleExportar"/>
+                </Menu>
+                
+                <Menu text="Ajuda">
+                    <MenuItem text="Sobre" onAction="#handleSobre"/>
+                </Menu>
+            </MenuBar>
+            
+            <!-- Header com info do usuário -->
+            <HBox alignment="CENTER_LEFT" spacing="20" styleClass="header-bar">
+                <padding>
+                    <Insets top="15" right="20" bottom="15" left="20"/>
+                </padding>
+                
+                <Label text="💰" styleClass="header-icon">
+                    <font>
+                        <Font size="24"/>
+                    </font>
+                </Label>
+                
+                <Label text="FinanceDashboardPro" styleClass="header-title">
+                    <font>
+                        <Font name="System Bold" size="20"/>
+                    </font>
+                </Label>
+                
+                <Region HBox.hgrow="ALWAYS"/>
+                
+                <Label fx:id="userNameLabel" text="Usuário" styleClass="user-name">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </Label>
+                
+                <Button text="🚪 Sair" onAction="#handleLogout" styleClass="btn-logout">
+                    <font>
+                        <Font size="12"/>
+                    </font>
+                </Button>
+            </HBox>
+        </VBox>
+    </top>
+    
+    <!-- PAINEL CENTRAL -->
+    <center>
+        <VBox spacing="20" styleClass="content-area">
+            <padding>
+                <Insets top="30" right="30" bottom="30" left="30"/>
+            </padding>
+            
+            <!-- Título de Boas-vindas -->
+            <VBox spacing="10">
+                <Label fx:id="welcomeLabel" text="Bem-vindo ao FinanceDashboardPro!" styleClass="welcome-title">
+                    <font>
+                        <Font name="System Bold" size="28"/>
+                    </font>
+                </Label>
+                <Label text="Gerencie suas finanças de forma simples e eficiente" styleClass="welcome-subtitle">
+                    <font>
+                        <Font size="14"/>
+                    </font>
+                </Label>
+            </VBox>
+            
+            <!-- Cards de Resumo -->
+            <GridPane hgap="20" vgap="20">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                    <ColumnConstraints percentWidth="33.33"/>
+                </columnConstraints>
+                
+                <!-- Card Despesas -->
+                <VBox styleClass="dashboard-card, card-despesas" spacing="15" GridPane.columnIndex="0">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    
+                    <Label text="💸 Despesas" styleClass="card-title">
+                        <font>
+                            <Font name="System Bold" size="16"/>
+                        </font>
+                    </Label>
+                    
+                    <Label fx:id="totalDespesasLabel" text="R$ 0,00" styleClass="card-value">
+                        <font>
+                            <Font name="System Bold" size="24"/>
+                        </font>
+                    </Label>
+                    
+                    <Label fx:id="countDespesasLabel" text="0 lançamentos" styleClass="card-subtitle">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Label>
+                    
+                    <Button text="Gerenciar Despesas" onAction="#handleNovaDespesa" 
+                            maxWidth="Infinity" styleClass="btn-card">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Button>
+                </VBox>
+                
+                <!-- Card Receitas -->
+                <VBox styleClass="dashboard-card, card-receitas" spacing="15" GridPane.columnIndex="1">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    
+                    <Label text="💰 Receitas" styleClass="card-title">
+                        <font>
+                            <Font name="System Bold" size="16"/>
+                        </font>
+                    </Label>
+                    
+                    <Label fx:id="totalReceitasLabel" text="R$ 0,00" styleClass="card-value">
+                        <font>
+                            <Font name="System Bold" size="24"/>
+                        </font>
+                    </Label>
+                    
+                    <Label fx:id="countReceitasLabel" text="0 lançamentos" styleClass="card-subtitle">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Label>
+                    
+                    <Button text="Gerenciar Receitas" onAction="#handleNovaReceita" 
+                            maxWidth="Infinity" styleClass="btn-card">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Button>
+                </VBox>
+                
+                <!-- Card Saldo -->
+                <VBox styleClass="dashboard-card, card-saldo" spacing="15" GridPane.columnIndex="2">
+                    <padding>
+                        <Insets top="20" right="20" bottom="20" left="20"/>
+                    </padding>
+                    
+                    <Label text="📊 Saldo" styleClass="card-title">
+                        <font>
+                            <Font name="System Bold" size="16"/>
+                        </font>
+                    </Label>
+                    
+                    <Label fx:id="saldoLabel" text="R$ 0,00" styleClass="card-value">
+                        <font>
+                            <Font name="System Bold" size="24"/>
+                        </font>
+                    </Label>
+                    
+                    <Label text="Receitas - Despesas" styleClass="card-subtitle">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Label>
+                    
+                    <Button text="Ver Relatórios" onAction="#handleRelatorios" 
+                            maxWidth="Infinity" styleClass="btn-card">
+                        <font>
+                            <Font size="12"/>
+                        </font>
+                    </Button>
+                </VBox>
+            </GridPane>
+            
+            <!-- Ações Rápidas -->
+            <VBox spacing="15">
+                <Label text="⚡ Ações Rápidas" styleClass="section-title">
+                    <font>
+                        <Font name="System Bold" size="18"/>
+                    </font>
+                </Label>
+                
+                <HBox spacing="15">
+                    <Button text="➕ Adicionar Despesa" onAction="#handleNovaDespesa" 
+                            styleClass="btn-action, btn-despesa">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </Button>
+                    
+                    <Button text="➕ Adicionar Receita" onAction="#handleNovaReceita" 
+                            styleClass="btn-action, btn-receita">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </Button>
+                    
+                    <Button text="📊 Ver Relatórios" onAction="#handleRelatorios" 
+                            styleClass="btn-action, btn-relatorio">
+                        <font>
+                            <Font size="13"/>
+                        </font>
+                    </Button>
+                </HBox>
+            </VBox>
+            
+        </VBox>
+    </center>
+    
+    <!-- BARRA INFERIOR -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="20" styleClass="footer-bar">
+            <padding>
+                <Insets top="10" right="20" bottom="10" left="20"/>
+            </padding>
+            
+            <Label text="FinanceDashboardPro v1.0.0" styleClass="footer-text">
+                <font>
+                    <Font size="11"/>
+                </font>
+            </Label>
+            
+            <Region HBox.hgrow="ALWAYS"/>
+            
+            <Label fx:id="statusLabel" text="✅ Sistema operacional" styleClass="footer-status">
+                <font>
+                    <Font size="11"/>
+                </font>
+            </Label>
+        </HBox>
+    </bottom>
+    
+</BorderPane>

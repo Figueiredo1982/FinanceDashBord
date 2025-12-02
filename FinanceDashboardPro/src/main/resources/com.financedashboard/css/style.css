@@ -1,0 +1,551 @@
+/* ========================================
+   ESTILO GLOBAL
+   ======================================== */
+
+.root {
+    -fx-background-color: linear-gradient(to bottom, #2C3E50, #34495E);
+}
+
+/* ========================================
+   TELA DE LOGIN
+   ======================================== */
+
+.login-container {
+    -fx-background-color: transparent;
+}
+
+.logo-icon {
+    -fx-text-fill: #F39C12;
+}
+
+.app-title {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.app-subtitle {
+    -fx-text-fill: #BDC3C7;
+}
+
+.form-container {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-background-radius: 10;
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-radius: 10;
+    -fx-border-width: 1;
+}
+
+.field-label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.input-field {
+    -fx-background-color: rgba(255, 255, 255, 0.9);
+    -fx-background-radius: 5;
+    -fx-border-color: #BDC3C7;
+    -fx-border-radius: 5;
+    -fx-border-width: 1;
+    -fx-padding: 10;
+    -fx-font-size: 13px;
+}
+
+.input-field:focused {
+    -fx-border-color: #3498DB;
+    -fx-border-width: 2;
+}
+
+.error-message {
+    -fx-text-fill: #E74C3C;
+    -fx-background-color: rgba(231, 76, 60, 0.1);
+    -fx-background-radius: 5;
+    -fx-padding: 10;
+    -fx-border-color: #E74C3C;
+    -fx-border-radius: 5;
+    -fx-border-width: 1;
+}
+
+.btn-primary {
+    -fx-background-color: #3498DB;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 12 20 12 20;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #2980B9;
+}
+
+.btn-primary:pressed {
+    -fx-background-color: #21618C;
+}
+
+.link {
+    -fx-text-fill: #3498DB;
+}
+
+.link:hover {
+    -fx-text-fill: #2980B9;
+    -fx-underline: true;
+}
+
+.footer-text {
+    -fx-text-fill: #95A5A6;
+}
+
+/* ========================================
+   BOTÕES GERAIS
+   ======================================== */
+
+.btn-success {
+    -fx-background-color: #2ECC71;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 10 20 10 20;
+}
+
+.btn-success:hover {
+    -fx-background-color: #27AE60;
+}
+
+.btn-danger {
+    -fx-background-color: #E74C3C;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 10 20 10 20;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #C0392B;
+}
+
+.btn-warning {
+    -fx-background-color: #F39C12;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 10 20 10 20;
+}
+
+.btn-warning:hover {
+    -fx-background-color: #E67E22;
+}
+
+/* ========================================
+   TABELAS
+   ======================================== */
+
+.table-view {
+    -fx-background-color: white;
+}
+
+.table-view .column-header {
+    -fx-background-color: #34495E;
+}
+
+.table-view .column-header-background .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #ECF0F1;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #3498DB;
+    -fx-text-fill: white;
+}
+
+/* ========================================
+   SCROLLBAR
+   ======================================== */
+
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #95A5A6;
+    -fx-background-radius: 5;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #7F8C8D;
+}
+
+/* ========================================
+   TELA PRINCIPAL
+   ======================================== */
+
+.main-root {
+    -fx-background-color: #ECF0F1;
+}
+
+/* Top Bar */
+.top-bar {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.menu-bar {
+    -fx-background-color: #2C3E50;
+}
+
+.menu-bar .label {
+    -fx-text-fill: white;
+}
+
+.menu-bar .menu-item .label {
+    -fx-text-fill: black;
+}
+
+.header-bar {
+    -fx-background-color: white;
+    -fx-border-color: #BDC3C7;
+    -fx-border-width: 0 0 1 0;
+}
+
+.header-icon {
+    -fx-text-fill: #F39C12;
+}
+
+.header-title {
+    -fx-text-fill: #2C3E50;
+}
+
+.user-name {
+    -fx-text-fill: #34495E;
+    -fx-font-weight: bold;
+}
+
+.btn-logout {
+    -fx-background-color: #E74C3C;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 8 15 8 15;
+}
+
+.btn-logout:hover {
+    -fx-background-color: #C0392B;
+}
+
+/* Content Area */
+.content-area {
+    -fx-background-color: #ECF0F1;
+}
+
+.welcome-title {
+    -fx-text-fill: #2C3E50;
+}
+
+.welcome-subtitle {
+    -fx-text-fill: #7F8C8D;
+}
+
+/* Dashboard Cards */
+.dashboard-card {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
+}
+
+.card-despesas {
+    -fx-border-color: #E74C3C;
+    -fx-border-width: 0 0 3 0;
+    -fx-border-radius: 10;
+}
+
+.card-receitas {
+    -fx-border-color: #2ECC71;
+    -fx-border-width: 0 0 3 0;
+    -fx-border-radius: 10;
+}
+
+.card-saldo {
+    -fx-border-color: #3498DB;
+    -fx-border-width: 0 0 3 0;
+    -fx-border-radius: 10;
+}
+
+.card-title {
+    -fx-text-fill: #34495E;
+}
+
+.card-value {
+    -fx-text-fill: #2C3E50;
+}
+
+.card-subtitle {
+    -fx-text-fill: #95A5A6;
+}
+
+.btn-card {
+    -fx-background-color: #ECF0F1;
+    -fx-text-fill: #2C3E50;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 8 15 8 15;
+}
+
+.btn-card:hover {
+    -fx-background-color: #BDC3C7;
+}
+
+/* Section Title */
+.section-title {
+    -fx-text-fill: #2C3E50;
+}
+
+/* Action Buttons */
+.btn-action {
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 12 25 12 25;
+}
+
+.btn-despesa {
+    -fx-background-color: #E74C3C;
+}
+
+.btn-despesa:hover {
+    -fx-background-color: #C0392B;
+}
+
+.btn-receita {
+    -fx-background-color: #2ECC71;
+}
+
+.btn-receita:hover {
+    -fx-background-color: #27AE60;
+}
+
+.btn-relatorio {
+    -fx-background-color: #3498DB;
+}
+
+.btn-relatorio:hover {
+    -fx-background-color: #2980B9;
+}
+
+/* Footer Bar */
+.footer-bar {
+    -fx-background-color: white;
+    -fx-border-color: #BDC3C7;
+    -fx-border-width: 1 0 0 0;
+}
+
+.footer-text {
+    -fx-text-fill: #95A5A6;
+}
+
+.footer-status {
+    -fx-text-fill: #2ECC71;
+}
+
+/* ========================================
+   TELA DE DESPESAS
+   ======================================== */
+
+/* Botão Voltar */
+.btn-back {
+    -fx-background-color: #95A5A6;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 8 15 8 15;
+}
+
+.btn-back:hover {
+    -fx-background-color: #7F8C8D;
+}
+
+/* Título da Página */
+.page-title {
+    -fx-text-fill: #2C3E50;
+}
+
+/* Label de Total */
+.total-label {
+    -fx-text-fill: #E74C3C;
+    -fx-background-color: rgba(231, 76, 60, 0.1);
+    -fx-background-radius: 5;
+    -fx-padding: 10 20 10 20;
+}
+
+/* Split Pane */
+.split-pane {
+    -fx-background-color: #ECF0F1;
+}
+
+.split-pane .split-pane-divider {
+    -fx-background-color: #BDC3C7;
+    -fx-padding: 0 1 0 1;
+}
+
+/* Painel do Formulário */
+.form-panel {
+    -fx-background-color: white;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 2, 2);
+}
+
+.form-title {
+    -fx-text-fill: #2C3E50;
+}
+
+/* Painel da Tabela */
+.table-panel {
+    -fx-background-color: white;
+}
+
+/* Barra de Filtros */
+.filter-bar {
+    -fx-background-color: #ECF0F1;
+    -fx-background-radius: 5;
+}
+
+.filter-label {
+    -fx-text-fill: #34495E;
+}
+
+.btn-filter {
+    -fx-background-color: #95A5A6;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 6 12 6 12;
+}
+
+.btn-filter:hover {
+    -fx-background-color: #7F8C8D;
+}
+
+.count-label {
+    -fx-text-fill: #7F8C8D;
+    -fx-font-style: italic;
+}
+
+/* ComboBox */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #BDC3C7;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.combo-box:focused {
+    -fx-border-color: #3498DB;
+    -fx-border-width: 2;
+}
+
+/* DatePicker */
+.date-picker {
+    -fx-background-color: white;
+}
+
+.date-picker .text-field {
+    -fx-background-color: white;
+    -fx-border-color: #BDC3C7;
+    -fx-border-radius: 5;
+    -fx-background-radius: 5;
+}
+
+.date-picker .text-field:focused {
+    -fx-border-color: #3498DB;
+    -fx-border-width: 2;
+}
+
+/* Botão Secundário */
+.btn-secondary {
+    -fx-background-color: #95A5A6;
+    -fx-text-fill: white;
+    -fx-background-radius: 5;
+    -fx-cursor: hand;
+    -fx-padding: 10 20 10 20;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #7F8C8D;
+}
+
+/* Message Label */
+.message-label {
+    -fx-background-radius: 5;
+    -fx-padding: 10;
+    -fx-border-radius: 5;
+    -fx-border-width: 1;
+}
+
+/* Info Box */
+.info-box {
+    -fx-background-color: #E8F8F5;
+    -fx-background-radius: 5;
+    -fx-border-color: #1ABC9C;
+    -fx-border-radius: 5;
+    -fx-border-width: 1;
+}
+
+.info-title {
+    -fx-text-fill: #16A085;
+}
+
+.info-text {
+    -fx-text-fill: #34495E;
+}
+
+/* Barra de Resumo */
+.summary-bar {
+    -fx-background-color: #ECF0F1;
+    -fx-background-radius: 5;
+}
+
+.summary-label {
+    -fx-text-fill: #7F8C8D;
+}
+
+.summary-value {
+    -fx-text-fill: #2C3E50;
+}
+
+/* Botões de Ação na Tabela */
+.btn-table-edit {
+    -fx-background-color: #3498DB;
+    -fx-text-fill: white;
+    -fx-background-radius: 3;
+    -fx-cursor: hand;
+    -fx-padding: 5 10 5 10;
+    -fx-font-size: 11px;
+}
+
+.btn-table-edit:hover {
+    -fx-background-color: #2980B9;
+}
+
+.btn-table-delete {
+    -fx-background-color: #E74C3C;
+    -fx-text-fill: white;
+    -fx-background-radius: 3;
+    -fx-cursor: hand;
+    -fx-padding: 5 10 5 10;
+    -fx-font-size: 11px;
+}
+
+.btn-table-delete:hover {
+    -fx-background-color: #C0392B;
+}
+
+/* Placeholder da Tabela */
+.table-view .placeholder .label {
+    -fx-text-fill: #95A5A6;
+}
